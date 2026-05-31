@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>中国的世界文化遗产 · 长城</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: #2a241f;
+            overflow: hidden;
+        }
+
+        .page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+            overflow-y: auto;
+            visibility: visible;
+        }
+        .home-page {
+            background: linear-gradient(135deg, #2a241f 0%, #4a3a2a 100%);
+            z-index: 2;
+            transform: scale(1);
+            opacity: 1;
+            display: block;
+        }
+        .wall-page {
+            background: #2a241f;
+            z-index: 1;
+            transform: translateY(20px);
+            opacity: 0;
+            visibility: hidden;
+            display: block;
+            overflow-y: auto;
+        }
+        .wall-scroll {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 16px;
+        }
+
+        .home-container {
+            max-width: 700px;
+            width: 100%;
+            margin: 0 auto;
+            text-align: center;
+            padding: 56px 24px 40px 24px;
+        }
+        .home-header {
+            margin-bottom: 32px;
+        }
+        .home-header h1 {
+            font-size: 2.8rem;
+            color: #f0dbc0;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+        .home-header p {
+            font-size: 1.1rem;
+            color: #dccca8;
+            line-height: 1.5;
+        }
+        .intro-text {
+            background: rgba(0,0,0,0.3);
+            border-radius: 24px;
+            padding: 20px 28px;
+            margin-bottom: 40px;
+            color: #f0e2d0;
+            font-size: 1rem;
+            line-height: 1.6;
+            backdrop-filter: blur(2px);
+        }
+        .greatwall-card {
+            background: #fef5e8;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+            margin-bottom: 32px;
+        }
+        .card-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+        }
+        .card-info {
+            padding: 24px;
+        }
+        .card-info h2 {
+            font-size: 2rem;
+            color: #863a1a;
+            margin-bottom: 12px;
+        }
+        .card-info p {
+            font-size: 1rem;
+            color: #5a3e2a;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+        .btn {
+            display: inline-block;
+            background: #bc7a3a;
+            color: #fef5e8;
+            font-size: 1.1rem;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-weight: bold;
+            transition: transform 0.1s ease, background 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+        .btn:active {
+            transform: scale(0.95);
+        }
+        .btn:hover {
+            background: #9e5e2a;
+        }
+        .footer-box {
+            background: rgba(0,0,0,0.3);
+            border-radius: 24px;
+            padding: 16px 20px;
+            margin-top: 24px;
+            backdrop-filter: blur(2px);
+        }
+        .home-footer {
+            font-size: 0.8rem;
+            color: #c0a880;
+            margin-bottom: 8px;
+        }
+        .version {
+            font-size: 0.7rem;
+            color: #a08868;
+            margin-bottom: 8px;
+        }
+        .author {
+            font-size: 0.7rem;
+            color: #a08868;
+            margin-bottom: 8px;
+        }
+        .author-name, .author-link {
+            font-weight: bold;
+            color: #f0c880;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .author-link:hover {
+            text-decoration: underline;
+            opacity: 0.9;
+        }
+        .role-plain {
+            font-weight: normal;
+            color: inherit;
+        }
+        .warning {
+            font-size: 0.65rem;
+            color: #c09070;
+            margin-top: 4px;
+        }
+
+        .wall-container {
+            background: #fef5e8;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        .wall-container img {
+            width: 100%;
+            display: block;
+            margin-bottom: 0;
+        }
+        .caption {
+            background: #fef0e0;
+            border: 2px solid #dbb87c;
+            border-radius: 12px;
+            margin: 12px 20px 8px 20px;
+            padding: 6px 16px;
+            text-align: center;
+        }
+        .caption span {
+            color: #5a3e2a;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .content {
+            padding: 8px 28px 32px;
+        }
+        .content h1 {
+            font-size: 1.8rem;
+            color: #863a1a;
+            border-left: 5px solid #bc7a3a;
+            padding-left: 16px;
+            margin-bottom: 20px;
+            margin-top: 0;
+        }
+        .content p {
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            color: #2c241c;
+        }
+        .source {
+            margin-top: 28px;
+            padding: 12px 16px;
+            background: #efe1cf;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            color: #6b4c33;
+            line-height: 1.5;
+        }
+        .source div:first-child {
+            margin-left: 0;
+        }
+        .source div:not(:first-child) {
+            margin-left: 5em;
+        }
+        .wall-footer {
+            text-align: center;
+            padding: 12px;
+            background: #f0e2d0;
+            font-size: 0.7rem;
+            color: #9b7354;
+        }
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 12px 0 20px 0;
+            flex-wrap: wrap;
+        }
+        .action-buttons .btn {
+            background: #6b4c3b;
+            font-size: 0.9rem;
+            padding: 6px 20px;
+        }
+        .action-buttons .btn:hover {
+            background: #5a3e2a;
+        }
+
+        .wall-page.active {
+            z-index: 3;
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .home-page.hide {
+            z-index: 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.96);
+        }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2c241c;
+            color: #f0dbc0;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div id="homePage" class="page home-page">
+        <div class="home-container">
+            <div class="home-header">
+                <h1>中国的世界文化遗产</h1>
+                <p>凝结着祖先的汗水和智慧，属于全人类的珍宝</p>
+            </div>
+            <div class="intro-text">
+                中国拥有41项世界文化遗产、15项自然遗产、4项双重遗产，总数与意大利并列世界第一。长城、故宫、莫高窟、秦始皇陵兵马俑……每一处都是中华文明的灿烂坐标。
+            </div>
+            <div class="greatwall-card">
+                <img class="card-img" src="https://img.huanqiucdn.cn/dp/api/files/imageDir/f594a3c8e9515df9291998c492e8c774.jpg" alt="长城">
+                <div class="card-info">
+                    <h2>长城</h2>
+                    <p>上下两千年，纵横十万里。人类文明史上最伟大的军事防御工程，中华民族的象征。</p>
+                    <button class="btn" id="enterBtn">走进长城 →</button>
+                </div>
+            </div>
+            <div class="footer-box">
+                <div class="home-footer">世界文化遗产 · 人类共同守护</div>
+                <div class="version">V1.7.8</div>
+                <div class="author">
+                    作者：<a href="https://b23.tv/DUo7zAW" target="_blank" rel="noopener noreferrer" class="author-link">Yoyo_Office（B站）</a><span class="role-plain">（全能）</span> & 
+                    <a href="https://www.deepseek.com" target="_blank" rel="noopener noreferrer" class="author-link">DeepSeek</a><span class="role-plain">（辅助）</span>
+                </div>
+                <div class="warning">请不要随意修改信息！</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="wallPage" class="page wall-page">
+        <div class="wall-scroll">
+            <div class="wall-container">
+                <img src="https://img.huanqiucdn.cn/dp/api/files/imageDir/f594a3c8e9515df9291998c492e8c774.jpg" alt="八达岭长城">
+                <div class="caption">
+                    <span>北京八达岭长城 | 新华社记者 陈晔华 摄</span>
+                </div>
+                <div class="content">
+                    <h1>中国的世界文化遗产——长城</h1>
+                    <p>你游览过雄伟壮观的北京故宫吗？你欣赏过美丽神奇的敦煌莫高窟吗？你对气势非凡的秦始皇陵兵马俑感兴趣吗？这些令中国人骄傲的世界文化遗产，凝结着我们祖先的汗水和智慧。今天，我要向大家介绍的是其中最为宏伟的一处——长城。</p>
+                    <p>长城像一条巨龙，蜿蜒在中国的北方大地上。它东起河北省的山海关，西到甘肃省的嘉峪关，总长度超过两万一千公里，所以人们叫它“万里长城”。1987年，长城被联合国教科文组织列入《世界文化遗产名录》，成为了全人类共同保护的珍宝。很多人以为长城只是一道长长的城墙，其实它是由城墙、敌楼、烽火台、关隘和城堡共同组成的一个完整的防御体系。城墙的高低宽窄并不是一模一样的，而是根据地形就地取材。在山上，古人用石块垒砌；在平原，就用黄土一层一层夯筑。以北京八达岭长城为例，城墙大约有六七米高，相当于两层多的楼房那么高，顶上很宽，可以并排走好几匹马。每隔一段距离，就会有一座凸出来的敌楼，士兵可以站在上面从侧面射击敌人。而烽火台则像古代的“信号塔”，白天点狼烟，晚上烧明火，一站接一站地把敌情传递到远方。</p>
+                    <p>长城不是一代人修出来的，而是从春秋战国时期就开始建造了。那时候各诸侯国为了互相防御，各自修了长短不一的城墙。真正把长城连接成“万里长城”的是秦始皇。他统一六国后，派大将军蒙恬率领三十万军民，把原先秦、赵、燕三国的旧城墙连接起来，并加以扩建。为了修长城，无数人付出了艰辛的劳动，甚至付出了生命。民间因此流传着“孟姜女哭长城”的故事。传说孟姜女的丈夫范喜良被抓去修长城，她千里寻夫，到了工地才知道丈夫已经累死在长城脚下，被埋在了城墙里。孟姜女悲痛欲绝，在长城边哭了三天三夜，哭声惊天动地，忽然“轰隆”一声，城墙崩塌了一大段，露出了丈夫的尸骨。这个故事虽然只是一个传说，但它让我们知道，古代修筑长城是多么不容易，是多少人用血汗换来的。</p>
+                    <p>除了孟姜女的故事，长城上还有一个有名的典故——“烽火戏诸侯”。西周末年，周幽王为了逗宠妃褒姒一笑，竟然多次点燃烽火台，骗诸侯们带兵前来救援。诸侯们上了好几次当，后来再也不相信烽火信号了。结果有一天敌人真的打来了，烽火再怎么烧也没有人来救援，西周就这样灭亡了。这个故事告诉我们，烽火台是用来传递重要军情的，绝对不能拿来开玩笑。长城上的每一个设计，都关系着国家的安危。</p>
+                    <p>我们今天看到的长城，大多是明朝修建的。明朝是最后一个大规模修筑长城的朝代，著名的将领戚继光还发明了“空心敌楼”，敌楼分上下两层甚至三层，士兵可以在里面瞭望、休息、存放武器和粮食，大大增强了长城的防御能力。长城不仅是一道雄伟的建筑，更是中华民族坚强不屈、众志成城的精神象征。有一首歌唱得好：“万里长城永不倒，千里黄河水滔滔。”</p>
+                    <p>如今，长城得到了很好的保护。我国专门颁布了《长城保护条例》，还有六千多名长城保护员每天巡查和维护。有机会的话，你一定要亲自去爬一爬长城，摸一摸那些被风雨磨圆了棱角的青砖，听一听风中传来的两千年的故事。我相信，你一定会为它感到骄傲和自豪！</p>
+                    <div class="source">
+                        <div>资料来源：</div>
+                        <div>联合国教科文组织世界遗产中心</div>
+                        <div>国家文物局</div>
+                        <div>《史记·蒙恬列传》</div>
+                        <div>《史记·周本纪》</div>
+                        <div>《明史·戚继光传》</div>
+                        <div>《左传·襄公二十三年》</div>
+                    </div>
+                </div>
+                <div class="wall-footer">
+                    长城 · 不止砖石，更是中华文明的精神象征
+                </div>
+                <div class="action-buttons">
+                    <button class="btn" id="copyFullBtn">复制全文</button>
+                    <button class="btn" id="backBtn">返回主页</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">已复制全文到剪贴板</div>
+
+    <script>
+        const homePage = document.getElementById('homePage');
+        const wallPage = document.getElementById('wallPage');
+        const enterBtn = document.getElementById('enterBtn');
+        const backBtn = document.getElementById('backBtn');
+
+        function showWallPage() {
+            homePage.classList.add('hide');
+            wallPage.classList.add('active');
+            wallPage.scrollTop = 0;
+        }
+        function showHomePage() {
+            wallPage.classList.remove('active');
+            homePage.classList.remove('hide');
+            homePage.scrollTop = 0;
+        }
+        enterBtn.addEventListener('click', showWallPage);
+        backBtn.addEventListener('click', showHomePage);
+
+        const copyFullBtn = document.getElementById('copyFullBtn');
+        const toast = document.getElementById('toast');
+
+        function getFullText() {
+            const titleElem = document.querySelector('.wall-container .content h1');
+            const paragraphs = document.querySelectorAll('.wall-container .content p');
+            const sourceDivs = document.querySelectorAll('.wall-container .source div');
+            let text = titleElem.innerText + '\n\n';
+            paragraphs.forEach(p => { text += p.innerText + '\n\n'; });
+            sourceDivs.forEach(div => { text += div.innerText + '\n'; });
+            return text.trim();
+        }
+
+        function showToastMsg() {
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 1500);
+        }
+
+        copyFullBtn.addEventListener('click', () => {
+            const fullText = getFullText();
+            navigator.clipboard.writeText(fullText).then(showToastMsg).catch(() => alert('复制失败'));
+        });
+    </script>
+</body>
+</html>
